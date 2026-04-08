@@ -16,7 +16,7 @@ Documentación de los esquemas de baja fidelidad para la aplicación **Vinilos M
 
 | HU01: Catálogo de Álbumes | HU02: Detalle de Álbum |
 | :---: | :---: |
-| ![Wireframe HU01](URL_DE_TU_IMAGEN_HU01) | ![Wireframe HU02](URL_DE_TU_IMAGEN_HU02) |
+| <img width="434" height="888" alt="Lista Albums" src="https://github.com/user-attachments/assets/00ddf27d-e46a-461b-b0e4-c606bfefc29f" />) | <img width="434" height="884" alt="Detalle Album" src="https://github.com/user-attachments/assets/a418d278-b2f1-4652-8549-060c37fdb15f" />|
 
 ---
 
@@ -24,6 +24,6 @@ Documentación de los esquemas de baja fidelidad para la aplicación **Vinilos M
 
 | HU03: Listado de Artistas | HU04: Detalle de Artista |
 | :---: | :---: |
-| ![Wireframe HU03](URL_DE_TU_IMAGEN_HU03) | ![Wireframe HU04](URL_DE_TU_IMAGEN_HU04) |
+| <img width="438" height="894" alt="Lista Artistas" src="https://github.com/user-attachments/assets/3de72391-4754-4fd4-88f7-dd9121ec8ae0" /> | !<img width="433" height="883" alt="Detalle artistas" src="https://github.com/user-attachments/assets/cdf2d900-ac98-4af0-840e-40b32e4e5b0f" /> |
 
 ***
