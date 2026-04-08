@@ -24,7 +24,7 @@ Documentación de los esquemas de baja fidelidad para la aplicación **Vinilos M
 
 | HU03: Listado de Artistas | HU04: Detalle de Artista |
 | :---: | :---: |
-| <img width="438" height="894" alt="Lista Artistas" src="https://github.com/user-attachments/assets/3de72391-4754-4fd4-88f7-dd9121ec8ae0" /> | !<img width="433" height="883" alt="Detalle artistas" src="https://github.com/user-attachments/assets/cdf2d900-ac98-4af0-840e-40b32e4e5b0f" /> |
+| <img width="438" height="894" alt="Lista Artistas" src="https://github.com/user-attachments/assets/3de72391-4754-4fd4-88f7-dd9121ec8ae0" /> | <img width="433" height="883" alt="Detalle artistas" src="https://github.com/user-attachments/assets/cdf2d900-ac98-4af0-840e-40b32e4e5b0f" /> |
 
 ---
 
