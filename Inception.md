@@ -4,8 +4,7 @@ Documentación inicial del proyecto, requerimientos y registro de sesiones de pl
 
 ### Entregables y Diseño:
 * [[Product Backlog]]
-* [[Diseño UI - Wireframe]]
-* [[Diseño UI - Prototipo]]
+* [[Diseño UI]]
 
 ### Registro de Actividades:
 * [[Bitácora Semana 1]]
