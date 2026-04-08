@@ -6,6 +6,3 @@ Este espacio documenta todo el proceso de desarrollo.
 
 * Pablo Arrieta - [p.arrieta@uniandes.edu.co](mailto:p.arrieta@uniandes.edu.co)
 * Tales Losada - [ta.losada@uniandes.edu.co](mailto:ta.losada@uniandes.edu.co)
-
----
-## Contrato
