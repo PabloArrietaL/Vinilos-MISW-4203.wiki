@@ -1,6 +1,6 @@
 # Diseño UI - Wireframe
 
-Documentación de los esquemas de baja fidelidad para la aplicación **Vinilos MISW-4203**.
+Documentación de los esquemas de media fidelidad para la aplicación **Vinilos MISW-4203**.
 
 ---
 
