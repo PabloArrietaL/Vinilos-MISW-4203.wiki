@@ -26,4 +26,12 @@ Documentación de los esquemas de baja fidelidad para la aplicación **Vinilos M
 | :---: | :---: |
 | <img width="438" height="894" alt="Lista Artistas" src="https://github.com/user-attachments/assets/3de72391-4754-4fd4-88f7-dd9121ec8ae0" /> | !<img width="433" height="883" alt="Detalle artistas" src="https://github.com/user-attachments/assets/cdf2d900-ac98-4af0-840e-40b32e4e5b0f" /> |
 
+---
+
+## 🎨 Prototipo en Figma
+
+Para ver la interacción detallada y el flujo de navegación completo, puedes acceder al proyecto directamente en Figma a través del siguiente enlace:
+
+> 🔗 **[Acceder al Prototipo de Media Fidelidad - Vinilos MISW-4203](https://vocal-slot-13444256.figma.site/)**
+
 ***
