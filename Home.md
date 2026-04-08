@@ -15,14 +15,14 @@ Utiliza los siguientes enlaces para navegar por las diferentes secciones del pro
 
 ### 📄 [Contrato de Equipo](Contrato)
 Fundamentos de nuestra colaboración y convivencia.
-* [cite_start][[Acuerdos Generales]] 
-* [cite_start][[Metodología de Trabajo]] 
+* [[Acuerdos Generales]] 
+* [[Metodología de Trabajo]] 
 
 ### 🚀 [Fase de Inception](Inception)
 Documentación inicial, requerimientos y planeación.
-* [cite_start][[Product Backlog]] 
-* [cite_start][[Diseño UI]] 
-* [cite_start][[Bitácora Semana 1]] 
-* [cite_start][[Bitácora Semana 2]] 
+* [[Product Backlog]] 
+* [[Diseño UI]] 
+* [[Bitácora Semana 1]] 
+* [[Bitácora Semana 2]] 
 
 ---
