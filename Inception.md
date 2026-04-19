@@ -8,4 +8,4 @@ Documentación inicial del proyecto, requerimientos y registro de sesiones de pl
 
 ### Registro de Actividades:
 * [[Bitácora Semana 1]]
-* [[Bitácora Semana 2]]
+* [[Retrospectiva Inception]]
