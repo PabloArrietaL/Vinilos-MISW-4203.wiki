@@ -13,9 +13,9 @@ El diagrama de componentes muestra la interacción entre la aplicación móvil, 
 
 ## 2. Diagrama de Paquetes
 La organización de paquetes sigue los principios de la arquitectura limpia, agrupando las clases por su responsabilidad dentro del patrón MVVM.
-
+<p align="center">
 <img width="800" alt="Diagrama de paquetes" src="https://github.com/user-attachments/assets/6686cfa0-f04b-4689-ba30-c07e6a859599" />
-
+</p>
 * **ui:** Contiene las Activities, Fragments y Adapters de la interfaz.
 * **viewmodels:** Actúa como puente entre los datos y la vista, manteniendo el estado de la UI.
 * **models:** Define las entidades de negocio (Álbum, Artista, Coleccionista).
@@ -25,9 +25,9 @@ La organización de paquetes sigue los principios de la arquitectura limpia, agr
 
 ## 3. Diagrama de Clases
 Detalla la estructura interna de los objetos de negocio y cómo se relacionan los ViewModels con los Repositorios para obtener la información de los álbumes y artistas.
-
+<p align="center">
 <img height="600" alt="Diagrama de clases" src="https://github.com/user-attachments/assets/bf3c6224-af76-4d0d-a82a-a647d11c3fb6" />
-
+</p>
 ### Puntos clave:
 * **Entidades:** Definición de atributos para Álbumes, Artistas y Comentarios.
 * **Patrón Repository:** Desacoplamiento de la fuente de datos.
