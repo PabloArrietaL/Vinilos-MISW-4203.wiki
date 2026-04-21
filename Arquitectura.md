@@ -6,9 +6,9 @@ Esta sección describe la estructura técnica de la aplicación **Vinilos**, det
 
 ## 1. Diagrama de Componentes
 El diagrama de componentes muestra la interacción entre la aplicación móvil, el sistema de gestión de datos y los servicios externos. Se destaca la separación entre la interfaz de usuario y el consumo de la API a través de adaptadores.
-
+<p align="center">
 <img height="600" alt="Diagrama de componentes" src="https://github.com/user-attachments/assets/c8c6b63c-ef9f-42d2-8f08-0ba9d92b8361" />
-
+</p>
 ---
 
 ## 2. Diagrama de Paquetes
