@@ -31,6 +31,3 @@ Dado que las tareas ya se encontraban asignadas desde la sesión previa, la coor
 - [x] Implementación de pruebas Espresso (Pablo Arrieta).
 - [x] Finalización de página de Arquitectura en Wiki (Tales Losada).
 - [x] Generación del Tag y Release en GitHub (Pablo Arrieta).
-
----
-*Esta bitácora cierra las actividades del Sprint 1, dando paso a la sesión de retrospectiva.*
