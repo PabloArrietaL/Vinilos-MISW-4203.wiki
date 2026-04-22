@@ -11,7 +11,7 @@
   * [[Retrospectiva Inception]]
 * [[Sprint 1]]
   * [[Arquitectura]]
-  * [[Estrategia de prueba]]
+  * [[Estrategia de pruebas - Sprint 1]]
   * [[Resultados de pruebas E2E]]
   * [[Bitácora Semana 3]]
   * [[Bitácora Semana 4]]
