@@ -30,7 +30,6 @@ La aplicación sigue el patrón arquitectónico **MVVM con Repository y Service 
 | **Pruebas de interfaz (UI)** | Manual / Exploratoria | Dispositivo físico / Emulador |
 | **Pruebas funcionales** | Caja negra basada en casos de prueba | Android Toolset |
 | **Pruebas de regresión** | Automatización de pruebas de UI | **Espresso** |
-| **Pruebas de robustez** | Stress / Monkey testing | ADB Monkey |
 
 ---
 
@@ -47,7 +46,6 @@ La aplicación sigue el patrón arquitectónico **MVVM con Repository y Service 
 | **CP-07** | Persistencia de estado (Rotación) | La lista no se pierde ni se reinicia al rotar la pantalla. |
 | **CP-08** | Navegación a pantalla vacía | El botón "Artists List" debe llevar a una pantalla en construcción o vacía. |
 | **CP-09** | Back-press desde Home | Pulsar "Atrás" en el Home debe minimizar o cerrar la aplicación. |
-| **CP-10** | Robustez con ADB Monkey | La aplicación no debe cerrarse inesperadamente ante eventos aleatorios. |
 
 ---
 
