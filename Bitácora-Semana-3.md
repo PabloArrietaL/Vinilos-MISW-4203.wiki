@@ -26,9 +26,6 @@ En esta sesión se establecieron los pilares técnicos para el inicio de la cons
 
 ## 4. Tareas Asignadas
 - [x] Configuración del README con instrucciones de Docker (Pablo Arrieta).
-- [ ] Creación del esqueleto del proyecto en Android Studio con carpetas MVVM (Pablo Arrieta).
-- [ ] Documentación de contratos de la API para los Adapters (Tales Losada).
-- [ ] Mapeo de modelos de datos para HU01 y HU02 (Tales Losada).
-
----
-*Esta bitácora documenta la transición de la fase de planeación visual a la definición técnica de desarrollo.*
+- [x] Creación del esqueleto del proyecto en Android Studio con carpetas MVVM (Pablo Arrieta).
+- [x] Documentación de contratos de la API para los Adapters (Pablo Arrieta).
+- [x] Mapeo de modelos de datos para HU01 y HU02 (Pablo Arrieta).
