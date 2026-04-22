@@ -162,5 +162,4 @@ El sprint de pruebas se considera exitoso si se cumplen todos los siguientes cri
 - **Automatización:** los casos CP-01, CP-02 y CP-03 están automatizados con Espresso y pasan al correr la suite.
 - **Estabilidad:** no hay bloqueantes (bugs de severidad alta) abiertos en las funcionalidades probadas.
 - **Robustez:** la aplicación permanece estable ante eventos del sistema (rotación, back-press) y condiciones adversas (backend no disponible).
-- **Evidencias:** se cuenta con capturas, logs y reporte consolidado en `/docs/testing/`.
 - **APK generado:** se genera un APK firmado instalable como resultado del sprint.
