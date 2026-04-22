@@ -1,7 +1,3 @@
-# Estrategia de Pruebas - Sprint 1
-
-> Sprint 1 · HU001 Catálogo de Álbumes
- 
 ## Tabla de contenido
  
 1. [Alcance de las pruebas](#1-alcance-de-las-pruebas)
@@ -52,8 +48,8 @@ La API BackVynils se considera un sistema externo ya certificado, por lo que **N
  
 ## 3. Duración de las pruebas
  
-- **Fecha de inicio:** _[día inicio del sprint de pruebas]_
-- **Fecha de finalización:** _[día cierre del sprint]_
+- **Fecha de inicio:** _13/04/2026_
+- **Fecha de finalización:** _26/04/2026_
 - **Duración total:** 2 semanas
 ---
  
