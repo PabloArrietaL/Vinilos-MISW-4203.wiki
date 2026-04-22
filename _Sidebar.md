@@ -12,7 +12,7 @@
 * [[Sprint 1]]
   * [[Arquitectura]]
   * [[Estrategia de pruebas - Sprint 1]]
-  * [[Resultados de pruebas E2E]]
+  * [[Resultados de pruebas E2E - Sprint 1]]
   * [[Bitácora Semana 3]]
   * [[Bitácora Semana 4]]
   * [[Retrospectiva Sprint 1]]
