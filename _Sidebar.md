@@ -17,4 +17,5 @@
   * [[Bitácora Semana 4]]
   * [[Retrospectiva Sprint 1]]
 * [[Sprint 2]]
+  * [[Bitácora Semana 5]]
 * [[Sprint 3]]
