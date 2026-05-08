@@ -27,3 +27,7 @@
   * [[Bitácora Semana 6]]
   * [[Retrospectiva Sprint 2]]
 * [[Sprint 3]]
+  * [[Estrategia de pruebas - Sprint 3]]
+  * [[Resultados de pruebas E2E - Sprint 3]]
+  * [[Bitácora Semana 7]]
+  * [[Bitácora Semana 8]]
