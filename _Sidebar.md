@@ -19,6 +19,7 @@
 * [[Sprint 2]]
   * [[Estrategia de pruebas - Sprint 2]]
   * [[Resultados de pruebas E2E - Sprint 2]]
+  * [[Microoptimizaciones — Android Lint]]
   * [[Bitácora Semana 5]]
   * [[Bitácora Semana 6]]
   * [[Retrospectiva Sprint 2]]
