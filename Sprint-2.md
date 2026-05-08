@@ -8,6 +8,8 @@ Documentación técnica, registro de actividades y resultados del segundo ciclo 
 * [Resultados de pruebas E2E](https://github.com/PabloArrietaL/Vinilos-MISW-4203/wiki/Resultados-de-pruebas-E2E---Sprint-2)
 
 ### 📓 Registro de Actividades
+* [[Microoptimizaciones — Android Lint]]
+* [[Reporte de Microoptimizaciones y Perfilamiento]]
 * [[Bitácora Semana 5]]
 * [[Bitácora Semana 6]]
 
