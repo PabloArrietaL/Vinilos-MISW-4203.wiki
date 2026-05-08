@@ -17,4 +17,3 @@ Documentación técnica, registro de actividades y resultados del primer ciclo d
 * [[Retrospectiva Sprint 1]]
 
 ---
-[<- Volver al Home](Home)
