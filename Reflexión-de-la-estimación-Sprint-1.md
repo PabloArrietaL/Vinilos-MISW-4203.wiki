@@ -1,8 +1,9 @@
 # Estimación
  
 Al finalizar el Sprint 1, se realizó un análisis de estimación con el objetivo de evaluar la precisión de las estimaciones iniciales y detectar oportunidades de mejora para el Sprint 2. A continuación, se presenta una tabla comparativa entre el tiempo estimado y el tiempo real dedicado a cada tarea.
-
+ 
 | **Tarea** | **Tiempo estimado (horas)** | **Tiempo real (horas)** | **Estado** | **Desviación** |
+|---|---|---|---|---|
 | Crear pantalla de catálogo de álbumes | 4 | 3 | Completa | -0,250 |
 | Consumir API y mostrar datos de lista de álbumes | 5 | 4 | Completa | -0,200 |
 | Arquitectura base del proyecto | 15 | 17 | Completa | 0,133 |
@@ -16,8 +17,4 @@ La desviación en la arquitectura base (+0,133) se atribuye principalmente al pr
  
 En cuanto a las pruebas E2E (+0,200), la desviación se explica por la complejidad adicional encontrada al configurar Espresso y resolver errores de dependencias durante la integración con el proyecto.
  
-Como conclusión, se sugiere ajustar las estimaciones para el Sprint 2 considerando los siguientes aprendizajes:
- 
-- Las tareas de UI y consumo de API pueden estimarse con un margen ligeramente menor al inicial, dado que el equipo ya tiene experiencia con los componentes utilizados.
-- Las tareas de infraestructura y pruebas deben contemplar un margen adicional del 15–20%, especialmente cuando involucren configuraciones nuevas.
-- Se recomienda incorporar sesiones cortas de refinamiento antes de estimar, para identificar riesgos técnicos con anticipación.
+Como conclusión, el equipo demostró una capacidad de estimación razonable en tareas de desarrollo de interfaz y consumo de API. Sin embargo, es importante considerar que las tareas de infraestructura y pruebas tienden a presentar mayor variabilidad, por lo que conviene contemplar un margen adicional del 15–20% en este tipo de actividades. Asimismo, se recomienda incorporar sesiones cortas de refinamiento previas a la estimación, con el fin de identificar riesgos técnicos con anticipación y mejorar progresivamente la precisión del equipo.
