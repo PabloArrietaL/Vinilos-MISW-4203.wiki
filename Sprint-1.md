@@ -7,7 +7,7 @@ Documentación técnica, registro de actividades y resultados del primer ciclo d
 
 ### 🧪 Pruebas
 * [Estrategia de prueba](https://github.com/PabloArrietaL/Vinilos-MISW-4203/wiki/Estrategia-de-pruebas---Sprint-1)
-* [[Resultados de pruebas E2E]]
+* [Resultados de pruebas E2E](https://github.com/PabloArrietaL/Vinilos-MISW-4203/wiki/Resultados-de-pruebas-E2E---Sprint-1)
 
 ### 📓 Registro de Actividades
 * [[Bitácora Semana 3]]
