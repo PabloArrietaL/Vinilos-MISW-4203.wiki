@@ -20,8 +20,8 @@
  
 Esta estrategia de pruebas se centra exclusivamente en las funcionalidades implementadas durante el Sprint 2 de la aplicación Vinilos (v2.0.0):
  
-- **Listado de Artistas (HU002):** pantalla que consume el endpoint `GET /musicians` del backend BackVynils y presenta la lista de artistas en una grilla de 2 columnas, mostrando foto y nombre.
-- **Detalle de Artista (HU003):** pantalla que consume `GET /musicians/{id}` y muestra la información completa: nombre, descripción y álbumes asociados del artista.
+- **Listado de Artistas (HU003):** pantalla que consume el endpoint `GET /musicians` del backend BackVynils y presenta la lista de artistas en una grilla de 2 columnas, mostrando foto y nombre.
+- **Detalle de Artista (HU004):** pantalla que consume `GET /musicians/{id}` y muestra la información completa: nombre, descripción y álbumes asociados del artista.
 - **Navegación Home → Artists List:** flujo desde la pantalla Home hasta el listado de artistas mediante la card "Artists List".
 - **Navegación Artists List → Artist Detail:** flujo desde un ítem del listado hasta el detalle completo del artista, y retorno mediante el botón atrás.
 ### 1.2 Funcionalidades fuera de alcance
@@ -47,15 +47,14 @@ La API BackVynils se considera un sistema externo ya certificado, por lo que **N
 - **Validar la carga correcta del listado de artistas:** asegurar que la aplicación muestra los datos del backend (nombre, foto) en la grilla de artistas.
 - **Validar la carga correcta del detalle de artista:** verificar que al seleccionar un artista se muestran su nombre, descripción y lista de álbumes asociados.
 - **Verificar la navegación entre pantallas del flujo de artistas:** confirmar que el usuario puede navegar Home → Artists List → Artist Detail y regresar sin errores ni pérdida de estado.
-- **Garantizar el comportamiento ante eventos del sistema:** validar que la aplicación preserva el estado en rotaciones y gestiona correctamente el back-press en las nuevas pantallas.
 - **Automatizar los flujos críticos con Espresso:** implementar pruebas instrumentadas que cubran la carga del listado, la navegación al detalle y la visualización de nombre, descripción y álbumes del artista.
 - **Garantizar la consistencia visual:** validar que el diseño de las nuevas pantallas cumpla con los principios de Material Design 3 y el prototipo de referencia.
 ---
  
 ## 3. Duración de las pruebas
  
-- **Fecha de inicio:** _[día inicio sprint 2]_
-- **Fecha de finalización:** _[día cierre sprint 2]_
+- **Fecha de inicio:** _27/04/2026_
+- **Fecha de finalización:** _10/05/2025_
 - **Duración total:** 2 semanas
 ---
  
@@ -174,5 +173,4 @@ El sprint de pruebas se considera exitoso si se cumplen todos los siguientes cri
 - **Regresión:** los tests automatizados del Sprint 1 (`HomeFragmentTest` y `AlbumsCatalogueFragmentTest`) siguen pasando sin modificaciones.
 - **Estabilidad:** no hay bloqueantes (bugs de severidad alta) abiertos en las funcionalidades probadas.
 - **Robustez:** la aplicación permanece estable ante eventos del sistema (rotación, back-press) y condiciones adversas (backend no disponible).
-- **Evidencias:** se cuenta con capturas, logs y reporte consolidado en `/docs/testing/sprint2/`.
 - **APK generado:** se genera el APK firmado v2.0.0 instalable como resultado del sprint.
