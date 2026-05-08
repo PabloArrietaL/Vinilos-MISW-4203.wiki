@@ -6,7 +6,7 @@ Documentación técnica, registro de actividades y resultados del primer ciclo d
 * [[Arquitectura]]
 
 ### 🧪 Pruebas
-* [[Estrategia de prueba]]
+* [Estrategia de prueba](https://github.com/PabloArrietaL/Vinilos-MISW-4203/wiki/Estrategia-de-pruebas---Sprint-1)
 * [[Resultados de pruebas E2E]]
 
 ### 📓 Registro de Actividades
