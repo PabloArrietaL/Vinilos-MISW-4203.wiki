@@ -15,5 +15,6 @@ Documentación técnica, registro de actividades y resultados del primer ciclo d
 
 ### 🔄 Cierre
 * [[Retrospectiva Sprint 1]]
-
+* [[Reflexión de la estimación Sprint 1]]
+* [[Gráfica de velocidad Sprint 1]]
 ---
