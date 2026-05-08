@@ -1,4 +1,4 @@
-# Retrospectiva Sprint 2 - Dinámica DAKI
+# Retrospectiva Sprint 2
 
 Esta sección documenta la reflexión del equipo tras finalizar el segundo sprint de desarrollo. Se observa una evolución positiva en la dinámica de trabajo, logrando mitigar hábitos identificados en fases anteriores, aunque se mantienen puntos de atención para el cierre del proyecto.
 
