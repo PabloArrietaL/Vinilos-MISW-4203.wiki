@@ -141,7 +141,7 @@ Los casos CP-01 a CP-05 son automatizados. Los casos CP-06 a CP-12 son manuales 
 | A7  | Implementar ArtistsListFragmentTest (CP-01, CP-02)                     | PA1      |   2   | Implementar `shouldNavigateFromHomeToArtistsList` y `artistsListShouldDisplayArtistsWhenLoaded`.                    |
 | A8  | Implementar ArtistDetailFragmentTest (CP-03, CP-04, CP-05)             | PA2      |   3   | Implementar `shouldNavigateFromArtistsListToArtistDetail`, `artistDetailShouldDisplayNameAndDescription` y `artistDetailShouldDisplayAlbumsList`. |
 | A9  | Ejecutar la suite completa y documentar resultados                     | PA2      |   1   | Correr los 5 tests nuevos + tests del Sprint 1, capturar screenshots y generar reporte.                             |
-| A10 | Recopilar evidencias y preparar entregable                             | PA1, PA2 |   1   | Consolidar capturas, logs y reporte en `/docs/testing/sprint2/`.                                                    |
+| A10 | Recopilar evidencias y preparar entregable                             | PA1, PA2 |   1   | Consolidar capturas, logs y reporte.                                                    |
  
 ---
  
