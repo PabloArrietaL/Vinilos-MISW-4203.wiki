@@ -1,8 +1,7 @@
 # Estimación
  
 Al finalizar el Sprint 1, se realizó un análisis de estimación con el objetivo de evaluar la precisión de las estimaciones iniciales y detectar oportunidades de mejora para el Sprint 2. A continuación, se presenta una tabla comparativa entre el tiempo estimado y el tiempo real dedicado a cada tarea.
- 
-|---|---|---|---|---|
+
 | **Tarea** | **Tiempo estimado (horas)** | **Tiempo real (horas)** | **Estado** | **Desviación** |
 | Crear pantalla de catálogo de álbumes | 4 | 3 | Completa | -0,250 |
 | Consumir API y mostrar datos de lista de álbumes | 5 | 4 | Completa | -0,200 |
