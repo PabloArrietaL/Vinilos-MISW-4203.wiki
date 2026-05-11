@@ -176,6 +176,5 @@ El sprint de pruebas se considera exitoso si se cumplen todos los siguientes cri
 - **Regresión:** los tests automatizados de sprints anteriores (`HomeFragmentTest`, `AlbumsCatalogueFragmentTest`, `ArtistsListFragmentTest` y `ArtistDetailFragmentTest`) siguen pasando sin modificaciones.
 - **Estabilidad:** no hay bloqueantes (bugs de severidad alta) abiertos en las funcionalidades probadas.
 - **Robustez:** la aplicación permanece estable ante eventos del sistema (rotación, back-press) y condiciones adversas (backend no disponible).
-- **Evidencias:** se cuenta con capturas, logs y reporte consolidado en `/docs/testing/sprint3/`.
 - **APK generado:** se genera el APK firmado v3.0.0 instalable como resultado del sprint.
  
