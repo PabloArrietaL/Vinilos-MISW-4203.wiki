@@ -52,8 +52,8 @@ La API BackVynils se considera un sistema externo ya certificado, por lo que **N
  
 ## 3. Duración de las pruebas
  
-- **Fecha de inicio:** _[día inicio sprint 3]_
-- **Fecha de finalización:** _[día cierre sprint 3]_
+- **Fecha de inicio:** _11/05/2026_
+- **Fecha de finalización:** _24/05/2026_
 - **Duración total:** 2 semanas
 ---
  
