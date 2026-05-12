@@ -95,6 +95,7 @@ Con esta configuración, Espresso verifica los siguientes criterios en cada inte
 - **Dispositivo:** Medium Phone (API 36)
 - **Duración total:** 36.072s
 - **Estado:** ❌ **FALLIDO**
+
 | Suite de Pruebas              | Tests | Fallos | Éxito |
 | :---------------------------- | :---: | :----: | :---: |
 | `HomeFragmentTest`            |   1   |   0    | 100%  |
@@ -107,10 +108,9 @@ Con esta configuración, Espresso verifica los siguientes criterios en cada inte
 ### 2.2 Evidencia
  
 <p align="center">
-  
 <img width="1327" height="896" alt="image" src="https://github.com/user-attachments/assets/e0cd712a-0239-484d-8e97-74a7b6e1ab22" />
-
 </p>
+
 ### 2.3 Tests fallidos
  
 #### AlbumDetailFragmentTest — 0/5 (0%)
@@ -206,10 +206,11 @@ Al definir `app:navigationContentDescription`, el `AppCompatImageButton` generad
  
 ### 4.1 Resumen
  
-- **Fecha de ejecución:** _[fecha segunda ejecución]_
+- **Fecha de ejecución:** _12/05/2026_
 - **Dispositivo:** Medium Phone (API 36)
 - **Duración total:** _[duración]_
 - **Estado:** ✅ **EXITOSO**
+
 | Suite de Pruebas              | Tests | Fallos | Éxito  |
 | :---------------------------- | :---: | :----: | :----: |
 | `HomeFragmentTest`            |   1   |   0    |  100%  |
