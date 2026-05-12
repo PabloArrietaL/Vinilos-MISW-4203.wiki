@@ -29,5 +29,6 @@
 * [[Sprint 3]]
   * [[Estrategia de pruebas - Sprint 3]]
   * [[Resultados de pruebas E2E - Sprint 3]]
+  * [[Informe de accesibilidad]]
   * [[Bitácora Semana 7]]
   * [[Bitácora Semana 8]]
