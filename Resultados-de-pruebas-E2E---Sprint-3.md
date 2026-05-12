@@ -12,6 +12,7 @@ Las pruebas se realizaron utilizando **Espresso** y **ActivityScenarioRule** par
 * **Dispositivo:** Medium Phone (API 36)
 * **Duración total:** 1 min 40 s 435 ms
 * **Estado Final:** ✅ **EXITOSO**
+
 | Suite de Pruebas             | Casos Ejecutados | Éxito |
 | :--------------------------- | :--------------: | :---: |
 | `HomeFragmentTest`           |        1         | 100%  |
@@ -102,6 +103,7 @@ A continuación se referencia el reporte de Android Studio que confirma la corre
 <p align="center"> 
 <img width="1337" height="568" alt="Captura de pantalla 2026-05-12 a la(s) 8 12 31 a m" src="https://github.com/user-attachments/assets/e95e1463-593b-407a-b019-dcc489b7e995" />
 </p>
+
 ---
  
 ## 4. Notas Técnicas de Implementación
