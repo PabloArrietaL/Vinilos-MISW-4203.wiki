@@ -111,8 +111,7 @@ Se implementaron **5 pruebas instrumentadas con Espresso** en `AlbumDetailFragme
 - **`albumDetailShouldDisplayMetadata`** — visualización de año, género y sello discográfico.
 - **`albumDetailShouldDisplayDescription`** — visualización de la descripción del álbum.
 - **`albumDetailShouldDisplayTracksList`** — visualización de la sección de tracks.
-**Tests de accesibilidad (`AccessibilityTestBase` + todos los test files):**
-Mediante la clase base `AccessibilityTestBase`, cada interacción de Espresso ejecuta automáticamente `AccessibilityChecks` con `setRunChecksFromRootView(true)`, verificando en toda la jerarquía de vistas: etiquetas para lectores de pantalla (`SpeakableTextPresentCheck`), tamaño de áreas táctiles (`TouchTargetSizeCheck`), contraste de texto (`TextContrastCheck`) y textos duplicados (`DuplicateSpeakableTextCheck`).
+- **Tests de accesibilidad (`AccessibilityTestBase` + todos los test files):** Mediante la clase base `AccessibilityTestBase`, cada interacción de Espresso ejecuta automáticamente `AccessibilityChecks` con `setRunChecksFromRootView(true)`, verificando en toda la jerarquía de vistas: etiquetas para lectores de pantalla (`SpeakableTextPresentCheck`), tamaño de áreas táctiles (`TouchTargetSizeCheck`), contraste de texto (`TextContrastCheck`) y textos duplicados (`DuplicateSpeakableTextCheck`).
  
 Los tests acceden a los componentes mediante sus IDs reales: `rvAlbums`, `scrollContent`, `tvName`, `tvPerformers`, `tvReleaseDate`, `tvGenre`, `tvRecordLabel`, `tvDescription` y `rvTracks`.
  
