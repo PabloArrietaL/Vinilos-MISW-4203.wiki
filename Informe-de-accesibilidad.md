@@ -58,11 +58,11 @@ abstract class AccessibilityTestBase {
 }
 ```
  
-El método `setRunChecksFromRootView(true)` asegura que los checks se aplican sobre toda la jerarquía de vistas desde la raíz, no solo sobre la vista inmediatamente interactuada.
+El método `setRunChecksFromRootView(true)` asegura que los checks se aplican sobre toda la jerarquía de vistas desde la raíz, no solo sobre la vista inmediatamente interactuada. Esto garantiza una cobertura completa pero también implica que cualquier vista en pantalla —incluyendo toolbars con botones de navegación— es evaluada en cada interacción.
  
 ### 1.4 Integración en cada clase de test
  
-Cada clase de test existente fue modificada para extender `AccessibilityTestBase`:
+Cada clase de test fue modificada para extender `AccessibilityTestBase`:
  
 ```kotlin
 class HomeFragmentTest : AccessibilityTestBase() { ... }
@@ -75,8 +75,6 @@ class ArtistDetailFragmentTest : AccessibilityTestBase() { ... }
 No se requirió ningún cambio en los métodos de test — la herencia activa los checks automáticamente antes de que cualquier test de la clase se ejecute (`@BeforeClass`).
  
 ### 1.5 Checks ejecutados automáticamente
- 
-Con esta configuración, Espresso verifica los siguientes criterios en cada interacción:
  
 | Check | Qué detecta |
 | ----- | ----------- |
@@ -108,32 +106,12 @@ Con esta configuración, Espresso verifica los siguientes criterios en cada inte
 ### 2.2 Evidencia
  
 <p align="center">
-<img width="1327" height="700" alt="image" src="https://github.com/user-attachments/assets/e0cd712a-0239-484d-8e97-74a7b6e1ab22" />
+<img width="1327" height="700" alt="image" src="https://github.com/user-attachments/assets/e11c6395-f4bd-4acd-bbf8-082bcef8322b" />
 </p>
 
-### 2.3 Tests fallidos
+### 2.3 Detalle del error
  
-#### AlbumDetailFragmentTest — 0/5 (0%)
- 
-| Test | Resultado |
-| ---- | --------- |
-| `shouldNavigateFromAlbumsCatalogueToAlbumDetail` | ❌ FAILED |
-| `albumDetailShouldDisplayNameAndPerformers` | ❌ FAILED |
-| `albumDetailShouldDisplayMetadata` | ❌ FAILED |
-| `albumDetailShouldDisplayDescription` | ❌ FAILED |
-| `albumDetailShouldDisplayTracksList` | ❌ FAILED |
- 
-#### ArtistDetailFragmentTest — 0/3 (0%)
- 
-| Test | Resultado |
-| ---- | --------- |
-| `shouldNavigateFromArtistsListToArtistDetail` | ❌ FAILED |
-| `artistDetailShouldDisplayNameAndDescription` | ❌ FAILED |
-| `artistDetailShouldDisplayAlbumsList` | ❌ FAILED |
- 
-### 2.4 Detalle del error
- 
-Todos los 8 tests fallidos reportan **exactamente el mismo error**:
+Todos los 8 tests fallidos reportaron **exactamente el mismo error**:
  
 ```
 AccessibilityViewCheckException: There was 1 accessibility result:
@@ -145,20 +123,24 @@ This item may not have a label readable by screen readers.
 Reported by: SpeakableTextPresentCheck
 ```
  
-**Interpretación:** El botón de navegación atrás (`←`) que genera automáticamente `MaterialToolbar` cuando se llama a `app:navigationIcon` es un `AppCompatImageButton` sin `contentDescription`. Los lectores de pantalla como TalkBack no pueden anunciarlo al usuario. Los fragmentos de lista y Home no tienen botón de regreso, por eso sus tests pasan sin modificaciones.
- 
 ---
  
 ## 3. Análisis de fallos y correcciones aplicadas
  
 ### 3.1 Causa raíz
  
-`MaterialToolbar` con `app:navigationIcon` genera un `AppCompatImageButton` cuyo `contentDescription` es nulo por defecto. El atributo `app:navigationContentDescription` no estaba definido en los layouts de las pantallas de detalle.
+`MaterialToolbar` con `app:navigationIcon` genera internamente un `AppCompatImageButton` (el botón `←`) cuyo `contentDescription` es **nulo por defecto**. Con `setRunChecksFromRootView(true)`, Espresso evalúa la jerarquía completa desde el `DecorView` en cada interacción, detectando este botón en cualquier pantalla que tenga toolbar con botón de regreso — incluidas las pantallas de listado (Albums Catalogue, Artists List) cuando se hace click en un ítem para navegar al detalle.
  
-**Pantallas afectadas:**
-- `fragment_album_detail.xml` — toolbar del detalle de álbum
-- `fragment_artist_detail.xml` — toolbar del detalle de artista
-### 3.2 Corrección aplicada
+### 3.2 Pantallas afectadas
+ 
+| Fragmento | Archivo XML | Estado inicial |
+| --------- | ----------- | :------------: |
+| Albums Catalogue | `fragment_albums_catalogue.xml` | ❌ Sin `navigationContentDescription` |
+| Album Detail | `fragment_album_detail.xml` | ❌ Sin `navigationContentDescription` |
+| Artists List | `fragment_artists_list.xml` | ❌ Sin `navigationContentDescription` |
+| Artist Detail | `fragment_artist_detail.xml` | ❌ Sin `navigationContentDescription` |
+ 
+### 3.3 Corrección aplicada
  
 **Paso 1:** Agregar el string de accesibilidad en `res/values/strings.xml`:
  
@@ -166,9 +148,8 @@ Reported by: SpeakableTextPresentCheck
 <string name="cd_nav_back">Navegar atrás</string>
 ```
  
-**Paso 2:** Agregar `app:navigationContentDescription` al `MaterialToolbar` en ambos layouts:
+**Paso 2:** Agregar `app:navigationContentDescription` al `MaterialToolbar` en los 4 layouts afectados:
  
-En `fragment_album_detail.xml`:
 ```xml
 <com.google.android.material.appbar.MaterialToolbar
     android:id="@+id/toolbar"
@@ -176,29 +157,11 @@ En `fragment_album_detail.xml`:
     android:layout_height="?attr/actionBarSize"
     app:navigationIcon="@drawable/ic_arrow_back"
     app:navigationContentDescription="@string/cd_nav_back"
-    app:title="Album Detail"
+    ...
     style="@style/Widget.Material3.Toolbar.Surface" />
 ```
  
-En `fragment_artist_detail.xml`:
-```xml
-<com.google.android.material.appbar.MaterialToolbar
-    android:id="@+id/toolbar"
-    android:layout_width="match_parent"
-    android:layout_height="?attr/actionBarSize"
-    app:navigationIcon="@drawable/ic_arrow_back"
-    app:navigationContentDescription="@string/cd_nav_back"
-    app:title="Artist Detail"
-    style="@style/Widget.Material3.Toolbar.Surface" />
-```
- 
-### 3.3 Por qué esta corrección resuelve el problema
- 
-Al definir `app:navigationContentDescription`, el `AppCompatImageButton` generado por el toolbar recibe un `contentDescription` con valor `"Navegar atrás"`. TalkBack y otros lectores de pantalla pueden entonces anunciar el botón al usuario cuando lo enfoca. El check `SpeakableTextPresentCheck` verifica específicamente la presencia de este atributo en elementos interactivos.
- 
-### 3.4 Por qué no fallaron los fragmentos de lista
- 
-`HomeFragment`, `AlbumsCatalogueFragment` y `ArtistsListFragment` no tienen toolbar con botón de regreso — el usuario no puede regresar desde esas pantallas con el botón de navegación del toolbar. Por eso sus checks de accesibilidad pasaron sin modificaciones.
+Al definir `app:navigationContentDescription`, el `AppCompatImageButton` recibe el valor `"Navegar atrás"` desde el momento de la inflación del layout, cumpliendo el criterio de éxito WCAG 2.1 — 4.1.2 (Nombre, Función, Valor).
  
 ---
  
@@ -206,9 +169,9 @@ Al definir `app:navigationContentDescription`, el `AppCompatImageButton` generad
  
 ### 4.1 Resumen
  
-- **Fecha de ejecución:** _12/05/2026_
+- **Fecha de ejecución:** 12 de mayo de 2026
 - **Dispositivo:** Medium Phone (API 36)
-- **Duración total:** _[duración]_
+- **Duración total:** 1m 2s 276ms
 - **Estado:** ✅ **EXITOSO**
 
 | Suite de Pruebas              | Tests | Fallos | Éxito  |
@@ -223,31 +186,41 @@ Al definir `app:navigationContentDescription`, el `AppCompatImageButton` generad
 ### 4.2 Evidencia
  
 <p align="center">
-  <img alt="Segunda ejecución con accesibilidad - 13/13 passed" src="./evidencias/accessibility_run2_passed.png" />
+  <img width="1197" height="750" alt="image" src="https://github.com/user-attachments/assets/e797dc09-5c34-4fcb-b5cf-6d3eba0a0f5b" />
 </p>
+
 ### 4.3 Tests aprobados
  
 #### AlbumDetailFragmentTest — 5/5 (100%)
  
-| Test | Resultado |
-| ---- | --------- |
-| `shouldNavigateFromAlbumsCatalogueToAlbumDetail` | ✅ PASSED |
-| `albumDetailShouldDisplayNameAndPerformers` | ✅ PASSED |
-| `albumDetailShouldDisplayMetadata` | ✅ PASSED |
-| `albumDetailShouldDisplayDescription` | ✅ PASSED |
-| `albumDetailShouldDisplayTracksList` | ✅ PASSED |
+| Test | Duración | Resultado |
+| ---- | :------: | :-------: |
+| `shouldNavigateFromAlbumsCatalogueToAlbumDetail` | 2s | ✅ PASSED |
+| `albumDetailShouldDisplayNameAndPerformers` | 2s | ✅ PASSED |
+| `albumDetailShouldDisplayMetadata` | 3s | ✅ PASSED |
+| `albumDetailShouldDisplayDescription` | 3s | ✅ PASSED |
+| `albumDetailShouldDisplayTracksList` | 2s | ✅ PASSED |
  
 #### ArtistDetailFragmentTest — 3/3 (100%)
  
-| Test | Resultado |
-| ---- | --------- |
-| `shouldNavigateFromArtistsListToArtistDetail` | ✅ PASSED |
-| `artistDetailShouldDisplayNameAndDescription` | ✅ PASSED |
-| `artistDetailShouldDisplayAlbumsList` | ✅ PASSED |
+| Test | Duración | Resultado |
+| ---- | :------: | :-------: |
+| `shouldNavigateFromArtistsListToArtistDetail` | 5s | ✅ PASSED |
+| `artistDetailShouldDisplayNameAndDescription` | 2s | ✅ PASSED |
+| `artistDetailShouldDisplayAlbumsList` | 4s | ✅ PASSED |
+ 
+#### Regresión — 5/5 (100%)
+ 
+| Suite | Test | Resultado |
+| ----- | ---- | :-------: |
+| `HomeFragmentTest` | `homeShouldRenderAllElementsWhenOpened` | ✅ PASSED |
+| `AlbumsCatalogueFragmentTest` | `shouldNavigateFromHomeToAlbumsCatalogue` | ✅ PASSED |
+| `AlbumsCatalogueFragmentTest` | `catalogueShouldDisplayAlbumsWhenLoaded` | ✅ PASSED |
+| `ArtistsListFragmentTest` | `shouldNavigateFromHomeToArtistsList` | ✅ PASSED |
+| `ArtistsListFragmentTest` | `artistsListShouldDisplayArtistsWhenLoaded` | ✅ PASSED |
  
 ### 4.4 Conclusión
  
-La incorporación de `AccessibilityChecks` en la suite E2E permitió detectar y corregir un defecto de accesibilidad presente en las pantallas de detalle de álbum y detalle de artista. El botón de navegación atrás ahora cuenta con una etiqueta legible por lectores de pantalla (`"Navegar atrás"`), cumpliendo con las pautas WCAG 2.1 criterio de éxito 4.1.2 (Nombre, Función, Valor).
+La incorporación de `AccessibilityChecks` en la suite E2E permitió detectar y corregir defectos de accesibilidad presentes en los toolbars de 4 fragmentos de la aplicación. La propiedad `app:navigationContentDescription="@string/cd_nav_back"` fue agregada en `fragment_albums_catalogue.xml`, `fragment_album_detail.xml`, `fragment_artists_list.xml` y `fragment_artist_detail.xml`, asegurando que el botón de navegación atrás cuente con una etiqueta legible por lectores de pantalla en todas las pantallas de la app.
  
 Todos los 13 tests de la suite pasan con las verificaciones de accesibilidad activas, garantizando que la aplicación es funcional y accesible simultáneamente.
- 
