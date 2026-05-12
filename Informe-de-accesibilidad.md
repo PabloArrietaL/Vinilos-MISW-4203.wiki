@@ -16,7 +16,7 @@
  
 ### 1.1 Enfoque utilizado
  
-Se adoptó el **Enfoque 2: Espresso AccessibilityChecks**, que integra verificaciones de accesibilidad automáticas dentro de la suite de tests E2E existente. Este enfoque tiene las siguientes ventajas frente a herramientas manuales:
+Se implementó **Espresso AccessibilityChecks**, que integra verificaciones de accesibilidad automáticas dentro de la suite de tests E2E existente. Este enfoque tiene las siguientes ventajas frente a herramientas manuales:
  
 - No requiere ningún test adicional: las verificaciones se ejecutan automáticamente en cada interacción de Espresso.
 - Se ejecuta en el mismo ciclo de CI que los tests funcionales.
