@@ -108,7 +108,7 @@ Con esta configuración, Espresso verifica los siguientes criterios en cada inte
 ### 2.2 Evidencia
  
 <p align="center">
-<img width="1327" height="896" alt="image" src="https://github.com/user-attachments/assets/e0cd712a-0239-484d-8e97-74a7b6e1ab22" />
+<img width="1327" height="700" alt="image" src="https://github.com/user-attachments/assets/e0cd712a-0239-484d-8e97-74a7b6e1ab22" />
 </p>
 
 ### 2.3 Tests fallidos
