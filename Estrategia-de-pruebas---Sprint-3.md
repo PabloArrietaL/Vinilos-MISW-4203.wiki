@@ -119,7 +119,7 @@ Los tests acceden a los componentes mediante sus IDs reales: `rvAlbums`, `scroll
  
 Durante la primera ejecución con `AccessibilityChecks` activos, se detectó que el botón de navegación atrás (`AppCompatImageButton{id=-1}`) generado por `MaterialToolbar` carecía de `contentDescription` en 4 fragmentos, impidiendo que lectores de pantalla como TalkBack lo anunciasen al usuario.
  
-**Corrección aplicada:** se agregó `app:navigationContentDescription="@string/cd_nav_back"` al `MaterialToolbar` en `fragment_albums_catalogue.xml`, `fragment_album_detail.xml`, `fragment_artists_list.xml` y `fragment_artist_detail.xml`. Ver detalle completo en [Informe de Accesibilidad](./Informe-de-accesibilidad.md).
+**Corrección aplicada:** se agregó `app:navigationContentDescription="@string/cd_nav_back"` al `MaterialToolbar` en `fragment_albums_catalogue.xml`, `fragment_album_detail.xml`, `fragment_artists_list.xml` y `fragment_artist_detail.xml`. Ver detalle completo en [Informe de Accesibilidad](./Informe-de-accesibilidad).
  
 ### 6.3 Tabla de casos de prueba
  
