@@ -1,4 +1,4 @@
-# Buenas Prácticas de Consumo de Memoria · Vinilos App
+# Buenas Prácticas de Consumo de Memoria
  
 > Sprint 3 · v3.0.0 · Análisis de la implementación Android (Kotlin + MVVM)
  
