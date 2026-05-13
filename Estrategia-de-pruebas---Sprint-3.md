@@ -112,7 +112,7 @@ Se implementaron **5 pruebas instrumentadas con Espresso** en `AlbumDetailFragme
 - **`albumDetailShouldDisplayMetadata`** — visualización de año, género y sello discográfico.
 - **`albumDetailShouldDisplayDescription`** — visualización de la descripción del álbum.
 - **`albumDetailShouldDisplayTracksList`** — visualización de la sección de tracks.
-**Tests de accesibilidad (`AccessibilityTestBase` + todos los test files):**
+- **Tests de accesibilidad (`AccessibilityTestBase` + todos los test files):**
 Mediante la clase base `AccessibilityTestBase`, cada interacción de Espresso ejecuta automáticamente `AccessibilityChecks` con `setRunChecksFromRootView(true)`, verificando en toda la jerarquía de vistas: etiquetas para lectores de pantalla (`SpeakableTextPresentCheck`), tamaño de áreas táctiles (`TouchTargetSizeCheck`), contraste de texto (`TextContrastCheck`) y textos duplicados (`DuplicateSpeakableTextCheck`).
  
 Los tests acceden a los componentes mediante sus IDs reales: `rvAlbums`, `scrollContent`, `tvName`, `tvPerformers`, `tvReleaseDate`, `tvGenre`, `tvRecordLabel`, `tvDescription` y `rvTracks`.
@@ -121,7 +121,7 @@ Los tests acceden a los componentes mediante sus IDs reales: `rvAlbums`, `scroll
  
 Durante la primera ejecución con `AccessibilityChecks` activos, se detectó que el botón de navegación atrás (`AppCompatImageButton{id=-1}`) generado por `MaterialToolbar` carecía de `contentDescription` en 4 fragmentos, impidiendo que lectores de pantalla como TalkBack lo anunciasen al usuario.
  
-**Corrección aplicada:** se agregó `app:navigationContentDescription="@string/cd_nav_back"` al `MaterialToolbar` en `fragment_albums_catalogue.xml`, `fragment_album_detail.xml`, `fragment_artists_list.xml` y `fragment_artist_detail.xml`. Ver detalle completo en [Informe de Accesibilidad](./Informe-Accesibilidad.md).
+**Corrección aplicada:** se agregó `app:navigationContentDescription="@string/cd_nav_back"` al `MaterialToolbar` en `fragment_albums_catalogue.xml`, `fragment_album_detail.xml`, `fragment_artists_list.xml` y `fragment_artist_detail.xml`. Ver detalle completo en [Informe de Accesibilidad](./Informe-de-accesibilidad).
  
 ### 6.3 Tabla de casos de prueba
  
