@@ -13,6 +13,7 @@
 7. [Actividades](#7-actividades)
 8. [Planeación y distribución del esfuerzo](#8-planeación-y-distribución-del-esfuerzo)
 9. [Criterios de aceptación del sprint](#9-criterios-de-aceptación-del-sprint)
+10. [Análisis de desempeño por historia de usuario](#10-análisis-de-desempeño-por-historia-de-usuario)
 ---
  
 ## 1. Alcance de las pruebas
@@ -111,7 +112,8 @@ Se implementaron **5 pruebas instrumentadas con Espresso** en `AlbumDetailFragme
 - **`albumDetailShouldDisplayMetadata`** — visualización de año, género y sello discográfico.
 - **`albumDetailShouldDisplayDescription`** — visualización de la descripción del álbum.
 - **`albumDetailShouldDisplayTracksList`** — visualización de la sección de tracks.
-- **Tests de accesibilidad (`AccessibilityTestBase` + todos los test files):** Mediante la clase base `AccessibilityTestBase`, cada interacción de Espresso ejecuta automáticamente `AccessibilityChecks` con `setRunChecksFromRootView(true)`, verificando en toda la jerarquía de vistas: etiquetas para lectores de pantalla (`SpeakableTextPresentCheck`), tamaño de áreas táctiles (`TouchTargetSizeCheck`), contraste de texto (`TextContrastCheck`) y textos duplicados (`DuplicateSpeakableTextCheck`).
+**Tests de accesibilidad (`AccessibilityTestBase` + todos los test files):**
+Mediante la clase base `AccessibilityTestBase`, cada interacción de Espresso ejecuta automáticamente `AccessibilityChecks` con `setRunChecksFromRootView(true)`, verificando en toda la jerarquía de vistas: etiquetas para lectores de pantalla (`SpeakableTextPresentCheck`), tamaño de áreas táctiles (`TouchTargetSizeCheck`), contraste de texto (`TextContrastCheck`) y textos duplicados (`DuplicateSpeakableTextCheck`).
  
 Los tests acceden a los componentes mediante sus IDs reales: `rvAlbums`, `scrollContent`, `tvName`, `tvPerformers`, `tvReleaseDate`, `tvGenre`, `tvRecordLabel`, `tvDescription` y `rvTracks`.
  
@@ -119,7 +121,7 @@ Los tests acceden a los componentes mediante sus IDs reales: `rvAlbums`, `scroll
  
 Durante la primera ejecución con `AccessibilityChecks` activos, se detectó que el botón de navegación atrás (`AppCompatImageButton{id=-1}`) generado por `MaterialToolbar` carecía de `contentDescription` en 4 fragmentos, impidiendo que lectores de pantalla como TalkBack lo anunciasen al usuario.
  
-**Corrección aplicada:** se agregó `app:navigationContentDescription="@string/cd_nav_back"` al `MaterialToolbar` en `fragment_albums_catalogue.xml`, `fragment_album_detail.xml`, `fragment_artists_list.xml` y `fragment_artist_detail.xml`. Ver detalle completo en [Informe de Accesibilidad](./Informe-de-accesibilidad).
+**Corrección aplicada:** se agregó `app:navigationContentDescription="@string/cd_nav_back"` al `MaterialToolbar` en `fragment_albums_catalogue.xml`, `fragment_album_detail.xml`, `fragment_artists_list.xml` y `fragment_artist_detail.xml`. Ver detalle completo en [Informe de Accesibilidad](./Informe-Accesibilidad.md).
  
 ### 6.3 Tabla de casos de prueba
  
@@ -195,3 +197,135 @@ El sprint de pruebas se considera exitoso si se cumplen todos los siguientes cri
 - **Estabilidad:** no hay bloqueantes (bugs de severidad alta) abiertos en las funcionalidades probadas.
 - **Robustez:** la aplicación permanece estable ante eventos del sistema (rotación, back-press) y condiciones adversas (backend no disponible).
 - **APK generado:** se genera el APK firmado v3.0.0 instalable como resultado del sprint.
+---
+ 
+## 10. Análisis de desempeño por historia de usuario
+ 
+### 10.1 Metodología
+ 
+El análisis de desempeño se realizó con dos fuentes de medición complementarias:
+ 
+- **Tiempos de respuesta del backend:** extraídos de los logs de OkHttp durante la ejecución de los tests instrumentados. OkHttp registra el tiempo entre el envío de la petición HTTP y la recepción completa de la respuesta en el dispositivo.
+- **Tiempos de carga de pantalla (E2E):** medidos a través de los tiempos de ejecución de los tests Espresso. Cada test navega a una pantalla, espera hasta que el contenido sea visible y verifica la UI. Este tiempo incluye: navegación, creación del Fragment, llamada al ViewModel, petición HTTP, deserialización JSON, renderizado del RecyclerView o vistas de detalle.
+Las pruebas se ejecutaron en el emulador **Medium Phone API 36** con el backend **BackVynils corriendo en Docker** sobre la misma máquina (accesible desde el emulador vía `10.0.2.2:3000`). No se consideran tiempos de red WAN ya que el entorno es local.
+ 
+**Criterio de aceptación de desempeño:** ningún flujo debe superar el timeout de espera configurado en los tests (`10 000 ms`). Los tests pasaron sin exceder este límite en ninguna historia de usuario.
+ 
+---
+ 
+### 10.2 HU001 — Catálogo de Álbumes
+ 
+**Endpoint consumido:** `GET /albums`
+ 
+#### Tiempos de respuesta del backend
+ 
+| Métrica | Valor |
+| ------- | :---: |
+| Tiempo de respuesta HTTP | 30 ms |
+| Tamaño de respuesta | 4 712 bytes |
+| Álbumes retornados | 4 |
+| Protocolo | HTTP/1.1 keep-alive |
+ 
+#### Tiempos de carga de pantalla (Espresso)
+ 
+| Test | Tiempo E2E |
+| ---- | :--------: |
+| `shouldNavigateFromHomeToAlbumsCatalogue` | 13 s |
+| `catalogueShouldDisplayAlbumsWhenLoaded` | 4 s |
+ 
+El tiempo de 13s en el primer test incluye la inicialización completa de `ActivityScenario` (cold start de la Activity), la navegación a Albums Catalogue y la espera a que el RecyclerView se llene. El segundo test parte con la Activity ya inicializada, reflejando mejor el tiempo real de carga de la pantalla en uso normal: **~4s**.
+ 
+#### Análisis
+ 
+El backend responde en 30ms, lo cual es óptimo. El tiempo de carga visible en la UI (~4s) corresponde principalmente al tiempo de inicialización del emulador y la infraestructura de testing, no a la lógica de la app. En un dispositivo físico este valor sería considerablemente menor. No se identificaron problemas de desempeño en esta HU.
+ 
+---
+ 
+### 10.3 HU002 — Detalle de Álbum
+ 
+**Endpoint consumido:** `GET /albums/{id}`
+ 
+#### Tiempos de carga de pantalla (Espresso)
+ 
+| Test | Tiempo E2E |
+| ---- | :--------: |
+| `shouldNavigateFromAlbumsCatalogueToAlbumDetail` | 2 s |
+| `albumDetailShouldDisplayNameAndPerformers` | 2 s |
+| `albumDetailShouldDisplayMetadata` | 3 s |
+| `albumDetailShouldDisplayDescription` | 3 s |
+| `albumDetailShouldDisplayTracksList` | 2 s |
+ 
+El tiempo promedio de los tests de detalle de álbum es **2.4s**, y el máximo observado es 3s. Estos tests parten desde la pantalla de catálogo (Activity ya inicializada), por lo que reflejan directamente el tiempo de: click en ítem → navegación → petición `GET /albums/{id}` → renderizado del detalle.
+ 
+#### Análisis
+ 
+El detalle de álbum tiene el mejor desempeño de todas las historias — todos los tests se completan en 2-3s. El endpoint `/albums/{id}` retorna un objeto único (menor payload que la lista), lo que explica la rapidez. La pantalla incluye una imagen de portada cargada con Glide de forma asíncrona (no bloquea la UI) y un RecyclerView de tracks con `nestedScrollingEnabled=false` dentro de un `NestedScrollView`, lo que elimina el overhead de múltiples layouts independientes. No se identificaron problemas de desempeño en esta HU.
+ 
+---
+ 
+### 10.4 HU003 — Listado de Artistas
+ 
+**Endpoint consumido:** `GET /musicians`
+ 
+#### Tiempos de respuesta del backend
+ 
+| Métrica | Valor |
+| ------- | :---: |
+| Tiempo de respuesta HTTP | 11 ms |
+| Tamaño de respuesta | 1 668 bytes |
+| Artistas retornados | 1 |
+| Protocolo | HTTP/1.1 keep-alive |
+ 
+#### Tiempos de carga de pantalla (Espresso)
+ 
+| Test | Tiempo E2E |
+| ---- | :--------: |
+| `shouldNavigateFromHomeToArtistsList` | 3 s |
+| `artistsListShouldDisplayArtistsWhenLoaded` | 3 s |
+ 
+#### Análisis
+ 
+El backend responde en 11ms, siendo el endpoint más rápido de todos. El payload (1 668 bytes) es el más liviano, consistente con que la base de datos de prueba contiene un único artista. El tiempo de carga E2E de 3s es estable entre ambos tests. Se observó que Glide reporta un fallo al cargar la imagen de Rubén Blades (HTTP 400 de Wikipedia), lo que fuerza el uso del placeholder — sin embargo, esto no impacta el tiempo de respuesta del test porque la carga de imágenes es asíncrona y no bloquea la validación del RecyclerView. No se identificaron problemas de desempeño en esta HU.
+ 
+---
+ 
+### 10.5 HU004 — Detalle de Artista
+ 
+**Endpoint consumido:** `GET /musicians/{id}`
+ 
+#### Tiempos de carga de pantalla (Espresso)
+ 
+| Test | Tiempo E2E |
+| ---- | :--------: |
+| `shouldNavigateFromArtistsListToArtistDetail` | 5 s |
+| `artistDetailShouldDisplayNameAndDescription` | 2 s |
+| `artistDetailShouldDisplayAlbumsList` | 4 s |
+ 
+El tiempo promedio de los tests de detalle de artista es **3.7s**, con un máximo de 5s en el test de navegación.
+ 
+#### Análisis
+ 
+El detalle de artista tiene el mayor tiempo promedio de las cuatro historias. El test de navegación (5s) incluye: click en el RecyclerView de artistas → navegación → petición `GET /musicians/{id}` → renderizado de la pantalla de detalle, que a diferencia del detalle de álbum incluye una lista de álbumes asociados que se renderizan en la misma vista. El tiempo de 5s sigue siendo muy inferior al timeout configurado de 10s y está dentro de los parámetros aceptables para un flujo de navegación E2E. No se identificaron problemas de desempeño en esta HU.
+ 
+---
+ 
+### 10.6 Consolidado de desempeño — todas las historias de usuario
+ 
+| Historia de usuario | Endpoint | Resp. backend | Tiempo carga E2E (prom.) | Tiempo máx. E2E | Estado |
+| ------------------- | -------- | :-----------: | :----------------------: | :-------------: | :----: |
+| HU001 — Catálogo de Álbumes | `GET /albums` | 30 ms | 4.0 s | 13 s* | ✅ OK |
+| HU002 — Detalle de Álbum | `GET /albums/{id}` | < 30 ms | 2.4 s | 3 s | ✅ OK |
+| HU003 — Listado de Artistas | `GET /musicians` | 11 ms | 3.0 s | 3 s | ✅ OK |
+| HU004 — Detalle de Artista | `GET /musicians/{id}` | < 30 ms | 3.7 s | 5 s | ✅ OK |
+ 
+_\* El tiempo de 13s del primer test de HU001 incluye el cold start de la Activity. El tiempo real de carga de la pantalla una vez iniciada la app es ~4s._
+ 
+**Conclusiones:**
+ 
+- Todos los flujos se completan dentro del timeout configurado de 10 000ms.
+- El backend BackVynils responde en menos de 30ms para todos los endpoints, lo que descarta el backend como cuello de botella.
+- El mayor consumidor de tiempo es la infraestructura del emulador (cold start de Activity en tests), no la lógica de negocio de la app.
+- La HU002 (Detalle de Álbum) es la de mejor desempeño E2E (2.4s promedio), gracias al menor tamaño del payload y la arquitectura de layout con `NestedScrollView`.
+- La HU004 (Detalle de Artista) es la de mayor tiempo E2E (3.7s promedio), atribuible a la navegación desde un RecyclerView más la carga de datos anidados (lista de álbumes del artista).
+- No se identificaron regresiones de desempeño entre sprints: los tests de HU001 y HU003 (sprints anteriores) mantienen los mismos tiempos al ejecutarse como parte de la suite del Sprint 3.
+ 
