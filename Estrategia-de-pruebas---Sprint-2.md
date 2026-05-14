@@ -1,4 +1,4 @@
-# Estrategia de Pruebas · Vinilos App
+# Estrategia de Pruebas
  
  
 ## Tabla de contenido
