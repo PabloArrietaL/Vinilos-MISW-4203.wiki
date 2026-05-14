@@ -1,4 +1,4 @@
-# Estrategia de Pruebas · Vinilos App
+# Estrategia de Pruebas
  
 > Sprint 3 · v3.0.0 · HU002 Consultar información detallada de un álbum
  
