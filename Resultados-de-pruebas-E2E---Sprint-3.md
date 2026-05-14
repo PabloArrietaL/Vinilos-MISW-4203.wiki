@@ -1,4 +1,4 @@
-# Resultados de Pruebas E2E - Sprint 3
+# Resultados de Pruebas E2E
  
 Este documento detalla los resultados de la ejecución de las pruebas de extremo a extremo (E2E) automatizadas, validando la integración entre la interfaz de usuario, los ViewModels y el consumo de datos para la nueva funcionalidad de Detalle de Álbum (HU002).
  
