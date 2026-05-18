@@ -26,6 +26,8 @@
   * [[Bitácora Semana 5]]
   * [[Bitácora Semana 6]]
   * [[Retrospectiva Sprint 2]]
+  * [[Reflexión de la estimación Sprint 2]]
+  * [[Gráfica de velocidad Sprint 2]]
 * [[Sprint 3]]
   * [[Estrategia de pruebas - Sprint 3]]
   * [[Resultados de pruebas E2E - Sprint 3]]
