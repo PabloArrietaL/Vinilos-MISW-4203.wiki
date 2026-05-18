@@ -39,7 +39,7 @@ El escaneo se realizó sobre el emulador **Medium Phone API 36** con la aplicaci
 **Fecha de escaneo:** 18/05/2026 12:37  
 **Estado:** ⚠️ 3 oportunidades de mejora
  
-![Home scan](./accessibility-scanner/home.png)
+<img width="1080" height="2400" alt="screenshot_vinilos_2026-05-18-12:37:28" src="https://github.com/user-attachments/assets/a7a17c0e-618f-441a-b304-3f4d1c3a3ec5" />
  
 ### Hallazgos
  
@@ -56,7 +56,7 @@ El escaneo se realizó sobre el emulador **Medium Phone API 36** con la aplicaci
 **Fecha de escaneo:** 18/05/2026 12:45  
 **Estado:** ✅ 1 oportunidad de mejora (menor)
  
-![Albums Catalogue scan](./accessibility-scanner/albums_catalogue.png)
+<img width="1080" height="2400" alt="screenshot_vinilos_2026-05-18-12:45:51" src="https://github.com/user-attachments/assets/c126366a-16f9-48f2-b683-5d1530624505" />
  
 ### Hallazgos
  
@@ -71,7 +71,7 @@ El escaneo se realizó sobre el emulador **Medium Phone API 36** con la aplicaci
 **Fecha de escaneo:** 18/05/2026 12:39  
 **Estado:** ⚠️ 7 oportunidades de mejora
  
-![Album Detail scan](./accessibility-scanner/album_detail.png)
+<img width="1080" height="2400" alt="screenshot_vinilos_2026-05-18-12:39:35" src="https://github.com/user-attachments/assets/a4efb562-eb41-4778-9da3-683cee259bc6" />
  
 ### Hallazgos
  
@@ -96,7 +96,7 @@ El escaneo se realizó sobre el emulador **Medium Phone API 36** con la aplicaci
 **Fecha de escaneo:** 18/05/2026 12:46  
 **Estado:** ⚠️ 2 oportunidades de mejora
  
-![Artists List scan](./accessibility-scanner/artists_list.png)
+<img width="1080" height="2400" alt="screenshot_vinilos_2026-05-18-12:46:15" src="https://github.com/user-attachments/assets/115b8428-360e-45a8-bdc1-ae5958a3cd34" />
  
 ### Hallazgos
  
@@ -114,7 +114,7 @@ El escaneo se realizó sobre el emulador **Medium Phone API 36** con la aplicaci
 **Fecha de escaneo:** 18/05/2026 12:47  
 **Estado:** ⚠️ 3 oportunidades de mejora
  
-![Artist Detail scan](./accessibility-scanner/artist_detail.png)
+<img width="1080" height="2400" alt="screenshot_vinilos_2026-05-18-12:47:17" src="https://github.com/user-attachments/assets/545f9555-1136-4a04-beac-cfd2a7616d03" />
  
 ### Hallazgos
  
