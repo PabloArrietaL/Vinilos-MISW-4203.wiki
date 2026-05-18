@@ -30,6 +30,7 @@
   * [[Estrategia de pruebas - Sprint 3]]
   * [[Resultados de pruebas E2E - Sprint 3]]
   * [[Informe de accesibilidad]]
+  * [[Informe Accessiblity Scanner]]
   * [[Buenas Prácticas de Consumo de Memoria]]
   * [[Bitácora Semana 7]]
   * [[Bitácora Semana 8]]
