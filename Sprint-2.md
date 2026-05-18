@@ -15,5 +15,7 @@ Documentación técnica, registro de actividades y resultados del segundo ciclo 
 
 ### 🔄 Cierre
 * [[Retrospectiva Sprint 2]]
+* [[Reflexión de la estimación Sprint 2]]
+* [[Gráfica de velocidad Sprint 2]]
 
 ---
